@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules (TsuGWeb)
+- Posts are inserted only by the `createPost` server function (service role) after the otaku-only filter in `src/lib/otaku-filter.server.ts`; there is no client INSERT policy on `posts`. Why: the filter cannot be bypassed.
+- Profile editing: only `user_id = auth.uid()` rows, and only display/handle/avatar/banner/bio/tags columns are granted; verification fields change only via admin server functions. Why: strict own-profile editing.
+- Admin accounts are claimed on signup through `public.admin_claims` (email → seeded profile handle). Why: seeded profiles exist before their auth users.
+- Media bucket `media` is private (workspace blocks public buckets); uploads go to `<uid>/...` and posts store a 10-year signed URL.
+- Brand images live as Lovable assets in `src/assets/*.asset.json`, read through `src/lib/assets.ts`.
