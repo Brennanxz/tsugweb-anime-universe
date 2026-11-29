@@ -7,6 +7,8 @@ import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { COVER_URL, LOGO_URL } from "@/lib/assets";
+import { Checkbox } from "@/components/ui/checkbox";
+import { LEGAL_REQUIRED_ERROR, LegalLink } from "@/components/tsug/Legal";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -29,6 +31,8 @@ function AuthPage() {
   const [name, setName] = useState("");
   const [handle, setHandle] = useState("");
   const [busy, setBusy] = useState(false);
+  const [legal, setLegal] = useState(false);
+  const [legalError, setLegalError] = useState(false);
   const [sent, setSent] = useState<string | null>(null);
   const navigate = useNavigate();
 
@@ -41,12 +45,16 @@ function AuthPage() {
         if (error) throw error;
         navigate({ to: "/" });
       } else if (mode === "signup") {
+        if (!legal) {
+          setLegalError(true);
+          throw new Error(LEGAL_REQUIRED_ERROR);
+        }
         const h = handle.toLowerCase().replace(/[^a-z0-9_]/g, "");
         if (h.length < 3) throw new Error("El @usuario debe tener al menos 3 caracteres (letras, números o _).");
         const { error } = await supabase.auth.signUp({
           email,
           password,
-          options: { emailRedirectTo: window.location.origin, data: { handle: h, display_name: name || h } },
+          options: { emailRedirectTo: window.location.origin, data: { handle: h, display_name: name || h, accepted_legal: true } },
         });
         if (error) throw error;
         setSent("Revisa tu correo para confirmar tu cuenta ✉️");
@@ -64,6 +72,11 @@ function AuthPage() {
   };
 
   const google = async () => {
+    if (mode === "signup" && !legal) {
+      setLegalError(true);
+      toast.error(LEGAL_REQUIRED_ERROR);
+      return;
+    }
     const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
     if (r.error) toast.error("No se pudo iniciar con Google");
     else if (!r.redirected) navigate({ to: "/" });
@@ -94,6 +107,17 @@ function AuthPage() {
               <div><Label htmlFor="email">Correo</Label><Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></div>
               {mode !== "forgot" && (
                 <div><Label htmlFor="password">Contraseña</Label><Input id="password" type="password" minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} required /></div>
+              )}
+              {mode === "signup" && (
+                <div>
+                  <div className="flex items-start gap-2">
+                    <Checkbox id="legal" checked={legal} onCheckedChange={(v) => { setLegal(v === true); setLegalError(false); }} className="mt-0.5" aria-invalid={legalError} />
+                    <label htmlFor="legal" className="text-sm text-muted-foreground">
+                      He leído y acepto los <LegalLink kind="terms">Términos y Condiciones</LegalLink> y la <LegalLink kind="privacy">Política de Privacidad</LegalLink>.
+                    </label>
+                  </div>
+                  {legalError && <p role="alert" className="mt-2 text-sm text-destructive">{LEGAL_REQUIRED_ERROR}</p>}
+                </div>
               )}
               <Button type="submit" disabled={busy} className="h-11 w-full rounded-full bg-neon font-bold text-primary-foreground shadow-neon">
                 {mode === "login" ? "Entrar" : mode === "signup" ? "Crear cuenta" : "Enviar enlace"}

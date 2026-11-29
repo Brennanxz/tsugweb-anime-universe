@@ -13,6 +13,7 @@ export type MyProfile = {
   otaku_tags: string[];
   tsug_verified: boolean;
   verification_badge: string | null;
+  accepted_legal_at: string | null;
 };
 
 type AuthCtx = {
@@ -53,7 +54,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const uid = user!.id;
       const { data: profile } = await supabase
         .from("profiles")
-        .select("id, handle, display_name, avatar_url, banner_url, bio, otaku_tags, tsug_verified, verification_badge")
+        .select("id, handle, display_name, avatar_url, banner_url, bio, otaku_tags, tsug_verified, verification_badge, accepted_legal_at")
         .eq("user_id", uid)
         .maybeSingle();
       if (!profile) return null;

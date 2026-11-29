@@ -13,10 +13,13 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BuscarRouteImport } from './routes/buscar'
+import { Route as PrivacidadRouteImport } from './routes/privacidad'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as TerminosRouteImport } from './routes/terminos'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedEditarPerfilRouteImport } from './routes/_authenticated/editar-perfil'
 import { Route as AuthenticatedGuardadosRouteImport } from './routes/_authenticated/guardados'
+import { Route as AuthenticatedVerificacionRouteImport } from './routes/_authenticated/verificacion'
 import { Route as PostPostIdRouteImport } from './routes/post.$postId'
 import { Route as UHandleRouteImport } from './routes/u.$handle'
 
@@ -39,9 +42,19 @@ const BuscarRoute = BuscarRouteImport.update({
   path: '/buscar',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacidadRoute = PrivacidadRouteImport.update({
+  id: '/privacidad',
+  path: '/privacidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TerminosRoute = TerminosRouteImport.update({
+  id: '/terminos',
+  path: '/terminos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
@@ -60,6 +73,12 @@ const AuthenticatedGuardadosRoute = AuthenticatedGuardadosRouteImport.update({
   path: '/guardados',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedVerificacionRoute =
+  AuthenticatedVerificacionRouteImport.update({
+    id: '/verificacion',
+    path: '/verificacion',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const PostPostIdRoute = PostPostIdRouteImport.update({
   id: '/post/$postId',
   path: '/post/$postId',
@@ -75,10 +94,13 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/buscar': typeof BuscarRoute
+  '/privacidad': typeof PrivacidadRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/terminos': typeof TerminosRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/editar-perfil': typeof AuthenticatedEditarPerfilRoute
   '/guardados': typeof AuthenticatedGuardadosRoute
+  '/verificacion': typeof AuthenticatedVerificacionRoute
   '/post/$postId': typeof PostPostIdRoute
   '/u/$handle': typeof UHandleRoute
 }
@@ -86,10 +108,13 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/buscar': typeof BuscarRoute
+  '/privacidad': typeof PrivacidadRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/terminos': typeof TerminosRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/editar-perfil': typeof AuthenticatedEditarPerfilRoute
   '/guardados': typeof AuthenticatedGuardadosRoute
+  '/verificacion': typeof AuthenticatedVerificacionRoute
   '/post/$postId': typeof PostPostIdRoute
   '/u/$handle': typeof UHandleRoute
 }
@@ -99,10 +124,13 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/buscar': typeof BuscarRoute
+  '/privacidad': typeof PrivacidadRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/terminos': typeof TerminosRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/editar-perfil': typeof AuthenticatedEditarPerfilRoute
   '/_authenticated/guardados': typeof AuthenticatedGuardadosRoute
+  '/_authenticated/verificacion': typeof AuthenticatedVerificacionRoute
   '/post/$postId': typeof PostPostIdRoute
   '/u/$handle': typeof UHandleRoute
 }
@@ -112,10 +140,13 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/buscar'
+    | '/privacidad'
     | '/reset-password'
+    | '/terminos'
     | '/admin'
     | '/editar-perfil'
     | '/guardados'
+    | '/verificacion'
     | '/post/$postId'
     | '/u/$handle'
   fileRoutesByTo: FileRoutesByTo
@@ -123,10 +154,13 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/buscar'
+    | '/privacidad'
     | '/reset-password'
+    | '/terminos'
     | '/admin'
     | '/editar-perfil'
     | '/guardados'
+    | '/verificacion'
     | '/post/$postId'
     | '/u/$handle'
   id:
@@ -135,10 +169,13 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/buscar'
+    | '/privacidad'
     | '/reset-password'
+    | '/terminos'
     | '/_authenticated/admin'
     | '/_authenticated/editar-perfil'
     | '/_authenticated/guardados'
+    | '/_authenticated/verificacion'
     | '/post/$postId'
     | '/u/$handle'
   fileRoutesById: FileRoutesById
@@ -148,7 +185,9 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   BuscarRoute: typeof BuscarRoute
+  PrivacidadRoute: typeof PrivacidadRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  TerminosRoute: typeof TerminosRoute
   PostPostIdRoute: typeof PostPostIdRoute
   UHandleRoute: typeof UHandleRoute
 }
@@ -183,11 +222,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BuscarRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacidad': {
+      id: '/privacidad'
+      path: '/privacidad'
+      fullPath: '/privacidad'
+      preLoaderRoute: typeof PrivacidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terminos': {
+      id: '/terminos'
+      path: '/terminos'
+      fullPath: '/terminos'
+      preLoaderRoute: typeof TerminosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin': {
@@ -211,6 +264,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedGuardadosRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/verificacion': {
+      id: '/_authenticated/verificacion'
+      path: '/verificacion'
+      fullPath: '/verificacion'
+      preLoaderRoute: typeof AuthenticatedVerificacionRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/post/$postId': {
       id: '/post/$postId'
       path: '/post/$postId'
@@ -232,12 +292,14 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedEditarPerfilRoute: typeof AuthenticatedEditarPerfilRoute
   AuthenticatedGuardadosRoute: typeof AuthenticatedGuardadosRoute
+  AuthenticatedVerificacionRoute: typeof AuthenticatedVerificacionRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedEditarPerfilRoute: AuthenticatedEditarPerfilRoute,
   AuthenticatedGuardadosRoute: AuthenticatedGuardadosRoute,
+  AuthenticatedVerificacionRoute: AuthenticatedVerificacionRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -248,7 +310,9 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   BuscarRoute: BuscarRoute,
+  PrivacidadRoute: PrivacidadRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  TerminosRoute: TerminosRoute,
   PostPostIdRoute: PostPostIdRoute,
   UHandleRoute: UHandleRoute,
 }

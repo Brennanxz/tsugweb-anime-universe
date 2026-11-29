@@ -2,13 +2,14 @@ import { Link } from "@tanstack/react-router";
 import { VERIFY_URL } from "@/lib/assets";
 import type { Author } from "@/lib/social";
 import { cn } from "@/lib/utils";
+import { BADGE_LABELS } from "@/lib/badges";
 
 export function VerifiedBadge({ badge, className }: { badge?: string | null; className?: string }) {
   return (
     <img
       src={VERIFY_URL}
       alt={badge === "staff" ? "TsuG verify · Staff" : "TsuG verify"}
-      title={badge === "staff" ? "TsuG verify · Staff oficial" : "TsuG verify"}
+      title={`TsuG verify${badge ? ` · ${BADGE_LABELS[badge] ?? badge}` : ""}`}
       className={cn("inline-block size-4 shrink-0", className)}
       width={16}
       height={16}
@@ -33,8 +34,8 @@ export function AuthorLine({ author, extra }: { author: Author; extra?: string }
         {author.display_name || author.handle}
       </Link>
       {author.tsug_verified && <VerifiedBadge badge={author.verification_badge} />}
-      {author.verification_badge === "staff" && (
-        <span className="rounded bg-accent/20 px-1 text-[10px] font-semibold uppercase text-accent">Staff</span>
+      {author.tsug_verified && author.verification_badge && (
+        <span className="rounded bg-accent/20 px-1 text-[10px] font-semibold uppercase text-accent">{BADGE_LABELS[author.verification_badge] ?? author.verification_badge}</span>
       )}
       <span className="truncate text-muted-foreground">@{author.handle}{extra ? ` · ${extra}` : ""}</span>
     </div>

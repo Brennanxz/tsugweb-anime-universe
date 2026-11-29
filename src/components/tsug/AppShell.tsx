@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Bookmark, Home, LogIn, LogOut, PenSquare, Search, Shield, User } from "lucide-react";
+import { BadgeCheck, Bookmark, Home, LogIn, LogOut, PenSquare, Search, Shield, User } from "lucide-react";
+import { LegalGate } from "./LegalGate";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -77,6 +78,10 @@ function RightSidebar() {
           </div>
         ))}
       </section>
+      <p className="flex gap-3 px-2 text-xs text-muted-foreground">
+        <Link to="/terminos" className="hover:underline">Términos</Link>
+        <Link to="/privacidad" className="hover:underline">Privacidad</Link>
+      </p>
       <p className="px-2 text-xs text-muted-foreground">© TsuGWeb · Anime Culture Network — Your Anime Universe</p>
     </aside>
   );
@@ -101,6 +106,7 @@ export function AppShell({ children, wide }: { children: ReactNode; wide?: boole
           <Link to="/buscar" className={navCls}><NavInner icon={Search} label="Explorar" /></Link>
           {user && <Link to="/guardados" className={navCls}><NavInner icon={Bookmark} label="Guardados" /></Link>}
           {profile && <Link to="/u/$handle" params={{ handle: profile.handle }} className={navCls}><NavInner icon={User} label="Perfil" /></Link>}
+          {user && <Link to="/verificacion" className={navCls}><NavInner icon={BadgeCheck} label="TsuG verify" /></Link>}
           {isAdmin && <Link to="/admin" className={navCls}><NavInner icon={Shield} label="Panel Admin" /></Link>}
           {user ? (
             <Button onClick={() => setComposeOpen(true)} className="mt-3 h-12 rounded-full bg-neon text-base font-bold text-primary-foreground shadow-neon hover:opacity-90">
@@ -146,6 +152,7 @@ export function AppShell({ children, wide }: { children: ReactNode; wide?: boole
         {profile && <Link to="/u/$handle" params={{ handle: profile.handle }} className="p-1" aria-label="Perfil"><Avatar src={profile.avatar_url} name={profile.display_name} className="size-8" /></Link>}
       </nav>
 
+      <LegalGate />
       <Dialog open={composeOpen} onOpenChange={setComposeOpen}>
         <DialogContent className="max-w-xl border-border bg-background p-0">
           <DialogTitle className="px-4 pt-4 font-display">Nueva publicación</DialogTitle>

@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import { COVER_URL } from "@/lib/assets";
 import { profileQuery } from "@/lib/social";
+import { BADGE_LABELS } from "@/lib/badges";
 
 export const Route = createFileRoute("/u/$handle")({
   loader: async ({ context, params }) => {
@@ -75,7 +76,7 @@ function ProfilePage() {
         </h1>
         <p className="text-muted-foreground">@{p.handle}</p>
         {p.tsug_verified && (
-          <p className="mt-1 text-xs font-semibold text-neon">TsuG verify{p.verification_badge === "staff" ? " · Staff oficial" : ""}</p>
+          <p className="mt-1 text-xs font-semibold text-neon">TsuG verify{p.verification_badge ? ` · ${BADGE_LABELS[p.verification_badge] ?? p.verification_badge}` : ""}</p>
         )}
         {p.bio && <p className="mt-3 whitespace-pre-wrap">{p.bio}</p>}
         {p.otaku_tags.length > 0 && (

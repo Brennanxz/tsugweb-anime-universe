@@ -207,6 +207,7 @@ export type Database = {
       }
       profiles: {
         Row: {
+          accepted_legal_at: string | null
           avatar_url: string | null
           banner_url: string | null
           bio: string
@@ -220,6 +221,7 @@ export type Database = {
           verification_badge: string | null
         }
         Insert: {
+          accepted_legal_at?: string | null
           avatar_url?: string | null
           banner_url?: string | null
           bio?: string
@@ -233,6 +235,7 @@ export type Database = {
           verification_badge?: string | null
         }
         Update: {
+          accepted_legal_at?: string | null
           avatar_url?: string | null
           banner_url?: string | null
           bio?: string
@@ -298,11 +301,56 @@ export type Database = {
         }
         Relationships: []
       }
+      verify_requests: {
+        Row: {
+          created_at: string
+          id: string
+          platform: string
+          profile_id: string
+          promotion_details: string
+          proof: string
+          stage_name: string
+          status: string
+          will_promote: boolean
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          platform: string
+          profile_id: string
+          promotion_details?: string
+          proof: string
+          stage_name: string
+          status?: string
+          will_promote: boolean
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          platform?: string
+          profile_id?: string
+          promotion_details?: string
+          proof?: string
+          stage_name?: string
+          status?: string
+          will_promote?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "verify_requests_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      accept_legal: { Args: never; Returns: undefined }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
