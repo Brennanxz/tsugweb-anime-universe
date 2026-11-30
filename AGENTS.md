@@ -35,3 +35,5 @@ use the editor.
 - Admin accounts are claimed on signup through `public.admin_claims` (email → seeded profile handle). Why: seeded profiles exist before their auth users.
 - Media bucket `media` is private (workspace blocks public buckets); uploads go to `<uid>/...` and posts store a 10-year signed URL.
 - Brand images live as Lovable assets in `src/assets/*.asset.json`, read through `src/lib/assets.ts`.
+- Legal acceptance: email sign-up sends `accepted_legal` metadata, which the signup trigger stores as `profiles.accepted_legal_at`; accounts without it (Google) are blocked by `LegalGate` until they call the `accept_legal()` RPC. Why: Google sign-up cannot carry app metadata.
+- TsuG verify requests live in `verify_requests`; approvals and badge changes go through admin server functions in `src/lib/posts.functions.ts`. Badge categories are listed in `src/lib/badges.ts`.
