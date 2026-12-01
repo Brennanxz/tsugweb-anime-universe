@@ -43,13 +43,25 @@ export function Composer({ onDone }: { onDone?: () => void }) {
       let mediaType: "image" | "video" | undefined;
       if (file) {
         mediaType = file.type.startsWith("video/") ? "video" : "image";
-        mediaUrl = await uploadMedia(user.id, file);
+        if (file.size > 50 * 1024 * 1024) {
+          setError("El archivo es demasiado grande (máximo 50 MB).");
+          return;
+        }
+        try {
+          mediaUrl = await uploadMedia(user.id, file);
+        } catch (e) {
+          console.error(e);
+          setError("No se pudo subir el archivo. Revisa tu conexión o prueba con otro archivo.");
+          toast.error("Error al subir el archivo");
+          return;
+        }
       }
       const res = await create({
         data: { content: text, category, ...(mediaUrl ? { mediaUrl } : {}), ...(mediaType ? { mediaType } : {}) },
       });
       if (!res.ok) {
         setError(res.error);
+        toast.error(res.error);
         return;
       }
       toast.success("¡Publicado! ✨");
@@ -59,7 +71,8 @@ export function Composer({ onDone }: { onDone?: () => void }) {
       onDone?.();
     } catch (e) {
       console.error(e);
-      setError("No se pudo publicar. Revisa el archivo e inténtalo de nuevo.");
+      setError("No se pudo conectar con el servidor para publicar. Inténtalo de nuevo en unos segundos.");
+      toast.error("No se pudo publicar");
     } finally {
       setBusy(false);
     }
