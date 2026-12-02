@@ -19,6 +19,7 @@ export type Database = {
           email: string
           handle: string
         }
+        ComputedFields: never
         Insert: {
           email: string
           handle: string
@@ -29,12 +30,55 @@ export type Database = {
         }
         Relationships: []
       }
+      app_feedback: {
+        Row: {
+          admin_note: string
+          body: string
+          created_at: string
+          id: string
+          kind: string
+          profile_id: string
+          status: string
+          subject: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_note?: string
+          body: string
+          created_at?: string
+          id?: string
+          kind: string
+          profile_id: string
+          status?: string
+          subject: string
+        }
+        Update: {
+          admin_note?: string
+          body?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          profile_id?: string
+          status?: string
+          subject?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_feedback_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       bookmarks: {
         Row: {
           created_at: string
           post_id: string
           profile_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           post_id: string
@@ -62,6 +106,153 @@ export type Database = {
           },
         ]
       }
+      bot_updates: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          kind: string
+          media_type: string | null
+          media_url: string | null
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          kind: string
+          media_type?: string | null
+          media_url?: string | null
+          title: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          media_type?: string | null
+          media_url?: string | null
+          title?: string
+        }
+        Relationships: []
+      }
+      chat_members: {
+        Row: {
+          joined_at: string
+          profile_id: string
+          room_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          joined_at?: string
+          profile_id: string
+          room_id: string
+        }
+        Update: {
+          joined_at?: string
+          profile_id?: string
+          room_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_members_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "chat_members_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "chat_rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      chat_messages: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          image_path: string | null
+          room_id: string
+          sender_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body?: string
+          created_at?: string
+          id?: string
+          image_path?: string | null
+          room_id: string
+          sender_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          image_path?: string | null
+          room_id?: string
+          sender_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_messages_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "chat_rooms"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "chat_messages_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      chat_rooms: {
+        Row: {
+          created_at: string
+          creator_id: string
+          id: string
+          kind: string
+          name: string
+          private_pair: string | null
+          topic: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          creator_id: string
+          id?: string
+          kind: string
+          name?: string
+          private_pair?: string | null
+          topic?: string
+        }
+        Update: {
+          created_at?: string
+          creator_id?: string
+          id?: string
+          kind?: string
+          name?: string
+          private_pair?: string | null
+          topic?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_rooms_creator_id_fkey"
+            columns: ["creator_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       comments: {
         Row: {
           author_id: string
@@ -70,6 +261,7 @@ export type Database = {
           id: string
           post_id: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           content: string
@@ -107,6 +299,7 @@ export type Database = {
           follower_id: string
           following_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           follower_id: string
@@ -140,6 +333,7 @@ export type Database = {
           post_id: string
           profile_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           post_id: string
@@ -177,6 +371,7 @@ export type Database = {
           media_type: string | null
           media_url: string | null
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           category: string
@@ -220,6 +415,7 @@ export type Database = {
           user_id: string | null
           verification_badge: string | null
         }
+        ComputedFields: never
         Insert: {
           accepted_legal_at?: string | null
           avatar_url?: string | null
@@ -256,6 +452,7 @@ export type Database = {
           post_id: string
           profile_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           post_id: string
@@ -289,6 +486,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -313,6 +511,7 @@ export type Database = {
           status: string
           will_promote: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -350,7 +549,11 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      accept_legal: { Args: never; Returns: undefined }
+      accept_legal: { Args: Record<PropertyKey, never>; Returns: undefined }
+      create_otaku_group: {
+        Args: { group_name: string; group_topic: string }
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -358,7 +561,12 @@ export type Database = {
         }
         Returns: boolean
       }
-      my_profile_id: { Args: never; Returns: string }
+      is_brennan: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_chat_member: { Args: { room: string }; Returns: boolean }
+      join_otaku_group: { Args: { room: string }; Returns: undefined }
+      leave_otaku_group: { Args: { room: string }; Returns: undefined }
+      my_profile_id: { Args: Record<PropertyKey, never>; Returns: string }
+      open_private_chat: { Args: { peer: string }; Returns: string }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"
