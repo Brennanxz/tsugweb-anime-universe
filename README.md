@@ -38,6 +38,75 @@ Seeded accounts & profiles:
 
 This project was built with [Lovable](https://lovable.dev).
 
+## Vercel deployment (full server, not static hosting)
+
+`vercel.json` installs with the checked-in Bun lockfile and runs
+`bun run build:vercel`. That command selects Nitro's `vercel` preset, which
+generates Vercel Build Output API files under `.vercel/output`, including
+server functions and public files. Keep the Vercel framework preset as
+**Other** and clear any manually configured `dist` output directory or SPA
+catch-all rewrites. Vercel consumes the generated output automatically.
+
+The regular `bun run build` is unchanged so Lovable builds retain their own
+hosting target. Do not deploy only `dist/client`: posting and admin actions
+call the same-origin TanStack Start server and cannot work without it.
+
+### Production services — required before going live
+
+Hosting the server does not automatically copy Lovable Cloud's managed
+secrets to Vercel. This repository intentionally contains no private keys.
+The service-role key for the current Lovable Cloud backend is not available
+for export. Do not substitute the publishable key for a private server key:
+posting and admin actions require privileged access *after* their existing
+authentication, moderation and role checks.
+
+For a separately managed production backend, configure these in Vercel's
+Environment Variables, using that backend's own configuration:
+
+| Name | Purpose |
+| --- | --- |
+| `VITE_SUPABASE_URL` | Browser-accessible backend origin |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Browser's public client key |
+| `VITE_SUPABASE_PROJECT_ID` | Public integration identifier |
+| `SUPABASE_URL` | Server-accessible backend origin |
+| `SUPABASE_PUBLISHABLE_KEY` | Public key used by server authentication |
+| `SUPABASE_SERVICE_ROLE_KEY` | Private key for moderated inserts and authorized admin operations |
+
+Never prefix a private key with `VITE_`. Moving to a separate backend also
+requires migrating the database schema, policies, profile/signup triggers,
+admin claims, accounts, storage and data; changing environment variables
+alone does not migrate any of these. That migration is not part of this
+deployment configuration change. Keep browser and server settings pointed
+at the same production backend.
+
+The existing AI moderation runs through Lovable's managed gateway. Its
+managed authentication is not automatically available on Vercel; no
+private gateway key is included or exported here. Until a supported
+production AI connection is established, the existing server-side keyword
+fallback remains in effect. Do not claim AI moderation is verified on
+Vercel merely because the server is deployed.
+
+Set the production authentication site URL to `https://tsugweb.vercel.app`
+and allow `https://tsugweb.vercel.app/reset-password` for password resets
+in the backend used for production. Google remains hidden on Vercel until
+a real production OAuth integration is configured.
+
+### Release checks
+
+1. Import this repository in Vercel and deploy using the repository settings.
+2. Verify Vercel generated a server function, not just a static directory.
+3. Refresh `/`, `/auth`, `/u/tsugweb` and a real `/post/<id>` directly.
+4. Check `/tsug-logo.png`, `/tsug-verify.png`, `/tsug-cover.jpg` and avatars.
+5. Sign up with email/password, accept the legal documents and verify the
+   new profile exists. Publish an anime post with an image and confirm it
+   appears after refreshing; check unrelated content is rejected.
+6. Sign in as the seeded administrator and verify registered users and
+   verification approvals; confirm an ordinary user cannot perform them.
+
+**Status:** Vercel build selection is configured. A real Vercel build,
+deployment, production service setup, posting and Admin Panel still need
+verification on that host. No deployment or backend migration was performed.
+
 ## Build with Lovable
 
 Continue developing this project in the [Lovable editor](https://lovable.dev/projects/015d8fe0-c69d-4299-96cd-2968d203bbee).
