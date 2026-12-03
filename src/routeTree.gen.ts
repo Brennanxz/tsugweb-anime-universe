@@ -12,13 +12,17 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BotRouteImport } from './routes/bot'
 import { Route as BuscarRouteImport } from './routes/buscar'
+import { Route as IaRouteImport } from './routes/ia'
 import { Route as PrivacidadRouteImport } from './routes/privacidad'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as TerminosRouteImport } from './routes/terminos'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedComentariosRouteImport } from './routes/_authenticated/comentarios'
 import { Route as AuthenticatedEditarPerfilRouteImport } from './routes/_authenticated/editar-perfil'
 import { Route as AuthenticatedGuardadosRouteImport } from './routes/_authenticated/guardados'
+import { Route as AuthenticatedMensajesRouteImport } from './routes/_authenticated/mensajes'
 import { Route as AuthenticatedVerificacionRouteImport } from './routes/_authenticated/verificacion'
 import { Route as PostPostIdRouteImport } from './routes/post.$postId'
 import { Route as UHandleRouteImport } from './routes/u.$handle'
@@ -37,9 +41,19 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BotRoute = BotRouteImport.update({
+  id: '/bot',
+  path: '/bot',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BuscarRoute = BuscarRouteImport.update({
   id: '/buscar',
   path: '/buscar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IaRoute = IaRouteImport.update({
+  id: '/ia',
+  path: '/ia',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacidadRoute = PrivacidadRouteImport.update({
@@ -62,6 +76,12 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedComentariosRoute =
+  AuthenticatedComentariosRouteImport.update({
+    id: '/comentarios',
+    path: '/comentarios',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedEditarPerfilRoute =
   AuthenticatedEditarPerfilRouteImport.update({
     id: '/editar-perfil',
@@ -71,6 +91,11 @@ const AuthenticatedEditarPerfilRoute =
 const AuthenticatedGuardadosRoute = AuthenticatedGuardadosRouteImport.update({
   id: '/guardados',
   path: '/guardados',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMensajesRoute = AuthenticatedMensajesRouteImport.update({
+  id: '/mensajes',
+  path: '/mensajes',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedVerificacionRoute =
@@ -93,13 +118,17 @@ const UHandleRoute = UHandleRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/bot': typeof BotRoute
   '/buscar': typeof BuscarRoute
+  '/ia': typeof IaRoute
   '/privacidad': typeof PrivacidadRoute
   '/reset-password': typeof ResetPasswordRoute
   '/terminos': typeof TerminosRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/comentarios': typeof AuthenticatedComentariosRoute
   '/editar-perfil': typeof AuthenticatedEditarPerfilRoute
   '/guardados': typeof AuthenticatedGuardadosRoute
+  '/mensajes': typeof AuthenticatedMensajesRoute
   '/verificacion': typeof AuthenticatedVerificacionRoute
   '/post/$postId': typeof PostPostIdRoute
   '/u/$handle': typeof UHandleRoute
@@ -107,13 +136,17 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/bot': typeof BotRoute
   '/buscar': typeof BuscarRoute
+  '/ia': typeof IaRoute
   '/privacidad': typeof PrivacidadRoute
   '/reset-password': typeof ResetPasswordRoute
   '/terminos': typeof TerminosRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/comentarios': typeof AuthenticatedComentariosRoute
   '/editar-perfil': typeof AuthenticatedEditarPerfilRoute
   '/guardados': typeof AuthenticatedGuardadosRoute
+  '/mensajes': typeof AuthenticatedMensajesRoute
   '/verificacion': typeof AuthenticatedVerificacionRoute
   '/post/$postId': typeof PostPostIdRoute
   '/u/$handle': typeof UHandleRoute
@@ -123,13 +156,17 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/bot': typeof BotRoute
   '/buscar': typeof BuscarRoute
+  '/ia': typeof IaRoute
   '/privacidad': typeof PrivacidadRoute
   '/reset-password': typeof ResetPasswordRoute
   '/terminos': typeof TerminosRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/comentarios': typeof AuthenticatedComentariosRoute
   '/_authenticated/editar-perfil': typeof AuthenticatedEditarPerfilRoute
   '/_authenticated/guardados': typeof AuthenticatedGuardadosRoute
+  '/_authenticated/mensajes': typeof AuthenticatedMensajesRoute
   '/_authenticated/verificacion': typeof AuthenticatedVerificacionRoute
   '/post/$postId': typeof PostPostIdRoute
   '/u/$handle': typeof UHandleRoute
@@ -139,13 +176,17 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/bot'
     | '/buscar'
+    | '/ia'
     | '/privacidad'
     | '/reset-password'
     | '/terminos'
     | '/admin'
+    | '/comentarios'
     | '/editar-perfil'
     | '/guardados'
+    | '/mensajes'
     | '/verificacion'
     | '/post/$postId'
     | '/u/$handle'
@@ -153,13 +194,17 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/bot'
     | '/buscar'
+    | '/ia'
     | '/privacidad'
     | '/reset-password'
     | '/terminos'
     | '/admin'
+    | '/comentarios'
     | '/editar-perfil'
     | '/guardados'
+    | '/mensajes'
     | '/verificacion'
     | '/post/$postId'
     | '/u/$handle'
@@ -168,13 +213,17 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/bot'
     | '/buscar'
+    | '/ia'
     | '/privacidad'
     | '/reset-password'
     | '/terminos'
     | '/_authenticated/admin'
+    | '/_authenticated/comentarios'
     | '/_authenticated/editar-perfil'
     | '/_authenticated/guardados'
+    | '/_authenticated/mensajes'
     | '/_authenticated/verificacion'
     | '/post/$postId'
     | '/u/$handle'
@@ -184,7 +233,9 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  BotRoute: typeof BotRoute
   BuscarRoute: typeof BuscarRoute
+  IaRoute: typeof IaRoute
   PrivacidadRoute: typeof PrivacidadRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   TerminosRoute: typeof TerminosRoute
@@ -215,11 +266,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bot': {
+      id: '/bot'
+      path: '/bot'
+      fullPath: '/bot'
+      preLoaderRoute: typeof BotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/buscar': {
       id: '/buscar'
       path: '/buscar'
       fullPath: '/buscar'
       preLoaderRoute: typeof BuscarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ia': {
+      id: '/ia'
+      path: '/ia'
+      fullPath: '/ia'
+      preLoaderRoute: typeof IaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacidad': {
@@ -250,6 +315,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/comentarios': {
+      id: '/_authenticated/comentarios'
+      path: '/comentarios'
+      fullPath: '/comentarios'
+      preLoaderRoute: typeof AuthenticatedComentariosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/editar-perfil': {
       id: '/_authenticated/editar-perfil'
       path: '/editar-perfil'
@@ -262,6 +334,13 @@ declare module '@tanstack/react-router' {
       path: '/guardados'
       fullPath: '/guardados'
       preLoaderRoute: typeof AuthenticatedGuardadosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/mensajes': {
+      id: '/_authenticated/mensajes'
+      path: '/mensajes'
+      fullPath: '/mensajes'
+      preLoaderRoute: typeof AuthenticatedMensajesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/verificacion': {
@@ -290,15 +369,19 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedComentariosRoute: typeof AuthenticatedComentariosRoute
   AuthenticatedEditarPerfilRoute: typeof AuthenticatedEditarPerfilRoute
   AuthenticatedGuardadosRoute: typeof AuthenticatedGuardadosRoute
+  AuthenticatedMensajesRoute: typeof AuthenticatedMensajesRoute
   AuthenticatedVerificacionRoute: typeof AuthenticatedVerificacionRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedComentariosRoute: AuthenticatedComentariosRoute,
   AuthenticatedEditarPerfilRoute: AuthenticatedEditarPerfilRoute,
   AuthenticatedGuardadosRoute: AuthenticatedGuardadosRoute,
+  AuthenticatedMensajesRoute: AuthenticatedMensajesRoute,
   AuthenticatedVerificacionRoute: AuthenticatedVerificacionRoute,
 }
 
@@ -309,7 +392,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  BotRoute: BotRoute,
   BuscarRoute: BuscarRoute,
+  IaRoute: IaRoute,
   PrivacidadRoute: PrivacidadRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   TerminosRoute: TerminosRoute,

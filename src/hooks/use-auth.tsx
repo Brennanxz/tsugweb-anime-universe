@@ -21,6 +21,7 @@ type AuthCtx = {
   ready: boolean;
   profile: MyProfile | null;
   isAdmin: boolean;
+  isBrennan: boolean;
   following: string[];
   likes: Set<string>;
   reposts: Set<string>;
@@ -58,16 +59,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .eq("user_id", uid)
         .maybeSingle();
       if (!profile) return null;
-      const [roles, f, l, r, b] = await Promise.all([
+      const [roles, f, l, r, b, br] = await Promise.all([
         supabase.from("user_roles").select("role").eq("user_id", uid),
         supabase.from("follows").select("following_id").eq("follower_id", profile.id),
         supabase.from("likes").select("post_id").eq("profile_id", profile.id),
         supabase.from("reposts").select("post_id").eq("profile_id", profile.id),
         supabase.from("bookmarks").select("post_id").eq("profile_id", profile.id),
+        supabase.rpc("is_brennan"),
       ]);
       return {
         profile: profile as MyProfile,
         isAdmin: (roles.data ?? []).some((x) => x.role === "admin"),
+        isBrennan: br.data === true,
         following: (f.data ?? []).map((x) => x.following_id),
         likes: new Set((l.data ?? []).map((x) => x.post_id)),
         reposts: new Set((r.data ?? []).map((x) => x.post_id)),

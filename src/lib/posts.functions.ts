@@ -3,6 +3,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { OTAKU_BLOCK_MESSAGE } from "./otaku-filter";
 import { BADGE_OPTIONS } from "./badges";
+import { assertBrennan } from "./brennan";
 
 const postInput = z.object({
   content: z.string().trim().min(3, "Escribe al menos 3 caracteres describiendo tu publicación.").max(1000),
@@ -45,16 +46,10 @@ export const createPost = createServerFn({ method: "POST" })
     return { ok: true as const, id: row.id };
   });
 
-async function assertAdmin(supabase: { rpc: (fn: "has_role", args: { _user_id: string; _role: "admin" }) => PromiseLike<{ data: boolean | null }> }, userId: string) {
-  const { data } = await supabase.rpc("has_role", { _user_id: userId, _role: "admin" });
-  if (!data) throw new Error("Acceso solo para administradores.");
-}
-
-
 export const adminListProfiles = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    await assertAdmin(context.supabase, context.userId);
+    await assertBrennan(context.supabase);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const [{ data: profiles }, { data: follows }] = await Promise.all([
       supabaseAdmin
@@ -84,7 +79,7 @@ export const adminSetVerified = createServerFn({ method: "POST" })
     z.object({ profileId: z.string().uuid(), verified: z.boolean(), badge: z.enum(BADGE_OPTIONS).optional() }).parse(d),
   )
   .handler(async ({ data, context }) => {
-    await assertAdmin(context.supabase, context.userId);
+    await assertBrennan(context.supabase);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin
       .from("profiles")
@@ -97,7 +92,7 @@ export const adminSetVerified = createServerFn({ method: "POST" })
 export const adminListRequests = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    await assertAdmin(context.supabase, context.userId);
+    await assertBrennan(context.supabase);
     const { data } = await context.supabase
       .from("verify_requests")
       .select("id, stage_name, platform, proof, will_promote, promotion_details, status, created_at, profile:profiles!verify_requests_profile_id_fkey(id, handle, display_name, avatar_url, tsug_verified, verification_badge)")
@@ -116,7 +111,7 @@ export const adminDecideRequest = createServerFn({ method: "POST" })
     z.object({ requestId: z.string().uuid(), approve: z.boolean(), badge: z.enum(BADGE_OPTIONS).optional() }).parse(d),
   )
   .handler(async ({ data, context }) => {
-    await assertAdmin(context.supabase, context.userId);
+    await assertBrennan(context.supabase);
     const { data: req } = await context.supabase.from("verify_requests").select("profile_id").eq("id", data.requestId).maybeSingle();
     if (!req) throw new Error("Solicitud no encontrada");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
