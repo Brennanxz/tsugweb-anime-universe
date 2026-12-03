@@ -85,6 +85,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     ready,
     profile: d?.profile ?? null,
     isAdmin: d?.isAdmin ?? false,
+    isBrennan: d?.isBrennan ?? false,
     following: d?.following ?? [],
     likes: d?.likes ?? new Set(),
     reposts: d?.reposts ?? new Set(),

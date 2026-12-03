@@ -113,7 +113,7 @@ function Conversation({ room, me, userId }: { room: Room; me: string; userId: st
   return (
     <div className="flex h-[calc(100dvh-5rem)] flex-col sm:h-dvh">
       <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 border-b border-border px-3 py-3">
-        <Link to="/mensajes" search={{ tab: room.kind === "group" ? "grupos" : "privados" }} aria-label="Volver" className="rounded-full p-2 hover:bg-card"><ArrowLeft className="size-5" /></Link>
+        <Link to="/mensajes" search={{ tab: room.kind === "group" ? "grupos" : "privados", room: undefined }} aria-label="Volver" className="rounded-full p-2 hover:bg-card"><ArrowLeft className="size-5" /></Link>
         <div className="min-w-0">
           <p className="truncate font-semibold">{roomTitle(room)}</p>
           <p className="truncate text-xs text-muted-foreground">{room.kind === "group" ? `${room.topic} · ${room.others.length + 1} miembros` : `@${room.others[0]?.handle ?? ""}`}</p>
@@ -261,8 +261,8 @@ function Messages() {
     <AppShell>
       <h1 className="border-b border-border px-4 py-4 font-display text-lg font-bold">Mensajes</h1>
       <div className="grid grid-cols-2 border-b border-border">
-        {[["privados", "Chats Privados"], ["grupos", "Grupos Otaku"]].map(([id, label]) => (
-          <Link key={id} to="/mensajes" search={{ tab: id }} className={cn("py-3 text-center font-semibold", tab === id ? "border-b-2 border-primary text-primary" : "text-muted-foreground")}>{label}</Link>
+        {([["privados", "Chats Privados"], ["grupos", "Grupos Otaku"]] as const).map(([id, label]) => (
+          <Link key={id} to="/mensajes" search={{ tab: id, room: undefined }} className={cn("py-3 text-center font-semibold", tab === id ? "border-b-2 border-primary text-primary" : "text-muted-foreground")}>{label}</Link>
         ))}
       </div>
       <div className="space-y-4 p-4">
