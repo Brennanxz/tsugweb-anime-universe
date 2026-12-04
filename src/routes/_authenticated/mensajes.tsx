@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 
 const search = z.object({
   tab: fallback(z.string(), "privados").default("privados"),
-  room: fallback(z.string().optional(), undefined),
+  room: z.string().optional().catch(undefined),
 });
 
 export const Route = createFileRoute("/_authenticated/mensajes")({
