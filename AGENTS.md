@@ -39,3 +39,4 @@ use the editor.
 - Brand and seed images are plain files in `public/` referenced by root paths (e.g. `/tsug-logo.png`), not Lovable asset URLs. Why: the app must also run off Lovable hosting (Vercel).
 - The Google button only shows on Lovable hosts (`isOAuthAvailable` in `src/lib/assets.ts`). Why: managed `/~oauth` routes 404 elsewhere.
 - Vercel deploys the full TanStack Start app through Nitro's `vercel` preset and Build Output API, never a static `dist` SPA. Why: authenticated posting, moderation and admin actions require same-origin server functions.
+- Settings uses a public `/ajustes` hub linking to the existing protected saved-items and profile-editing routes; keep `/guardados` working. Why: reorganize navigation without changing authentication or existing URLs.

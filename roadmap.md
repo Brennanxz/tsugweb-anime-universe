@@ -1,5 +1,10 @@
 # Vercel deployment
 
+## Focused navigation adjustments
+- [x] Expose the existing AI recommender in desktop and mobile navigation.
+- [x] Add Settings with saved items, profile editing, terms and privacy; remove top-level saved navigation.
+- [x] Verify navigation on desktop and mobile and run routing tests.
+
 ## Messaging, recommendations, bot and feedback
 - [ ] Add private chats and joinable otaku groups with text, emojis and private images only.
 - [ ] Add Spanish AI recommendations for anime, manga, cosplay and VTuber styles.

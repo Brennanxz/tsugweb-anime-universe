@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { BadgeCheck, Bookmark, Home, LogIn, LogOut, MessageCircle, PenSquare, Search, Shield, User } from "lucide-react";
+import { BadgeCheck, Home, LogIn, LogOut, MessageCircle, PenSquare, Search, Settings, Shield, Sparkles, User } from "lucide-react";
 import { LegalGate } from "./LegalGate";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -26,7 +26,7 @@ const navCls = "flex items-center gap-4 rounded-full px-3 py-3 text-lg transitio
 function NavInner({ icon: Icon, label }: { icon: typeof Home; label: string }) {
   return (
     <>
-      <Icon className="size-6" />
+      <Icon className="size-6 shrink-0" />
       <span className="hidden xl:inline">{label}</span>
     </>
   );
@@ -99,13 +99,14 @@ export function AppShell({ children, wide }: { children: ReactNode; wide?: boole
   };
   return (
     <div className="mx-auto flex min-h-dvh max-w-[1280px] justify-center">
-      <header className="sticky top-0 hidden h-dvh w-20 shrink-0 flex-col justify-between py-3 pr-2 sm:flex xl:w-64">
+      <header className="sticky top-0 hidden h-dvh w-20 shrink-0 flex-col justify-between overflow-y-auto py-3 pr-2 sm:flex xl:w-64">
         <div className="flex flex-col gap-1">
           <Brand />
           <Link to="/" activeOptions={{ exact: true }} className={navCls}><NavInner icon={Home} label="Inicio" /></Link>
           <Link to="/buscar" className={navCls}><NavInner icon={Search} label="Explorar" /></Link>
           <Link to={user ? "/mensajes" : "/auth"} className={navCls} title={user ? "Mensajes" : "Inicia sesión para usar Mensajes"}><NavInner icon={MessageCircle} label={user ? "Mensajes" : "Mensajes (inicia sesión)"} /></Link>
-          {user && <Link to="/guardados" className={navCls}><NavInner icon={Bookmark} label="Guardados" /></Link>}
+          <Link to="/ia" className={navCls} aria-label="IA Recomendadora TsuGWeb" title="IA Recomendadora TsuGWeb"><NavInner icon={Sparkles} label="IA Recomendadora" /></Link>
+          <Link to="/ajustes" className={navCls} aria-label="Ajustes" title="Ajustes"><NavInner icon={Settings} label="Ajustes" /></Link>
           {profile && <Link to="/u/$handle" params={{ handle: profile.handle }} className={navCls}><NavInner icon={User} label="Perfil" /></Link>}
           {user && <Link to="/verificacion" className={navCls}><NavInner icon={BadgeCheck} label="TsuG verify" /></Link>}
           {isAdmin && <Link to="/admin" className={navCls}><NavInner icon={Shield} label="Panel Admin" /></Link>}
@@ -149,7 +150,8 @@ export function AppShell({ children, wide }: { children: ReactNode; wide?: boole
           <Link to="/auth" className="grid size-11 place-items-center rounded-full bg-neon text-primary-foreground" aria-label="Entrar"><LogIn className="size-5" /></Link>
         )}
         <Link to={user ? "/mensajes" : "/auth"} className="p-2 [&.active]:text-primary" aria-label={user ? "Mensajes" : "Mensajes: inicia sesión"}><MessageCircle className="size-6" /></Link>
-        {user && <Link to="/guardados" className="p-2 [&.active]:text-primary" aria-label="Guardados"><Bookmark className="size-6" /></Link>}
+        <Link to="/ia" className="p-2 [&.active]:text-primary" aria-label="IA Recomendadora TsuGWeb" title="IA Recomendadora TsuGWeb"><Sparkles className="size-5" /></Link>
+        <Link to="/ajustes" className="p-2 [&.active]:text-primary" aria-label="Ajustes" title="Ajustes"><Settings className="size-5" /></Link>
         {isAdmin && <Link to="/admin" className="p-2 [&.active]:text-primary" aria-label="Panel Admin"><Shield className="size-6" /></Link>}
         {profile && <Link to="/u/$handle" params={{ handle: profile.handle }} className="p-1" aria-label="Perfil"><Avatar src={profile.avatar_url} name={profile.display_name} className="size-8" /></Link>}
       </nav>
