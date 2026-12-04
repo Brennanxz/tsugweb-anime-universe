@@ -93,7 +93,7 @@ function Conversation({ room, me, userId }: { room: Room; me: string; userId: st
     return () => { supabase.removeChannel(ch); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [room.id, qc]);
-  useEffect(() => end.current?.scrollIntoView({ block: "end" }), [msgs.data?.length]);
+  useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [msgs.data?.length]);
   const send = useMutation({
     mutationFn: async () => {
       let image_path: string | null = null;
