@@ -12,7 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { LOGO_URL } from "@/lib/assets";
-import { publishBotUpdate } from "@/lib/community.functions";
+import { publishBotUpdate, sendBotDraft } from "@/lib/community.functions";
 import { uploadMedia } from "@/lib/social";
 
 export const Route = createFileRoute("/bot")({
@@ -35,6 +35,12 @@ function PublishForm() {
   const { user } = useAuth();
   const qc = useQueryClient();
   const publish = useServerFn(publishBotUpdate);
+  const sendDraft = useServerFn(sendBotDraft);
+  const draft = useMutation({
+    mutationFn: () => sendDraft({ data: { title, body, kind } }),
+    onSuccess: () => toast.success("Borrador enviado a tus Chats Privados"),
+    onError: () => toast.error("No se pudo enviar el borrador."),
+  });
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [kind, setKind] = useState<keyof typeof KIND>("tutorial");
@@ -53,11 +59,14 @@ function PublishForm() {
       <p className="font-semibold">Publicar como Bot TsuGWeb</p>
       <Input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} placeholder="Título" aria-label="Título del aviso" />
       <Textarea value={body} onChange={(e) => setBody(e.target.value)} maxLength={3000} placeholder="Contenido" aria-label="Contenido del aviso" />
-      <div className="grid gap-2 sm:grid-cols-[auto_minmax(0,1fr)_auto]">
+      <div className="grid gap-2 sm:grid-cols-[auto_minmax(0,1fr)_auto_auto]">
         <select value={kind} onChange={(e) => setKind(e.target.value as keyof typeof KIND)} aria-label="Tipo de aviso" className="h-9 rounded-md border border-input bg-background px-2 text-sm">
           {Object.entries(KIND).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
         <Input type="file" accept="image/*,video/mp4,video/webm" aria-label="Imagen o video" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+        <Button type="button" variant="outline" onClick={() => draft.mutate()} disabled={draft.isPending || title.trim().length < 3 || body.trim().length < 3}>
+          {draft.isPending ? <Loader2 className="size-4 animate-spin" /> : "Enviar borrador a Mensajes"}
+        </Button>
         <Button type="submit" disabled={m.isPending || title.trim().length < 3 || body.trim().length < 3} className="bg-neon text-primary-foreground">
           {m.isPending ? <Loader2 className="size-4 animate-spin" /> : "Publicar"}
         </Button>
@@ -78,7 +87,8 @@ function BotPage() {
         <img src={LOGO_URL} alt="" className="size-12 rounded-xl" />
         <div className="min-w-0">
           <h1 className="flex items-center gap-2 font-display text-xl font-bold"><Bot className="size-5 text-primary" /> Bot TsuGWeb</h1>
-          <p className="text-sm text-muted-foreground">Tutoriales, avisos de comunidad y próximas novedades.</p>
+          <p className="text-sm text-muted-foreground">@bottsugweb · Tutoriales, avisos de comunidad y próximas novedades.</p>
+          <p className="text-xs text-muted-foreground">El bot no tiene acceso a TsuG verify: solo Brennanxz gestiona solicitudes e insignias.</p>
         </div>
       </div>
       <div className="space-y-4 p-4">

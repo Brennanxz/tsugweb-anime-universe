@@ -550,6 +550,7 @@ export type Database = {
     }
     Functions: {
       accept_legal: { Args: Record<PropertyKey, never>; Returns: undefined }
+      bot_brennan_room: { Args: Record<PropertyKey, never>; Returns: string }
       create_otaku_group: {
         Args: { group_name: string; group_topic: string }
         Returns: string

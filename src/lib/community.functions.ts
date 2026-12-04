@@ -69,3 +69,29 @@ export const adminUpdateFeedback = createServerFn({ method: "POST" })
     if (error) throw new Error("No se pudo actualizar");
     return { ok: true };
   });
+
+const draftInput = z.object({
+  title: z.string().trim().min(3).max(120),
+  body: z.string().trim().min(3).max(3000),
+  kind: z.enum(["tutorial", "update", "notice"]),
+});
+const DRAFT_LABEL = { tutorial: "Tutorial", update: "Próximamente", notice: "Aviso" } as const;
+
+/** Bot TsuGWeb sends a prepared draft to Brennanxz's private chat for review before publishing. */
+export const sendBotDraft = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d) => draftInput.parse(d))
+  .handler(async ({ data, context }) => {
+    await assertBrennan(context.supabase);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: roomId } = await supabaseAdmin.rpc("bot_brennan_room");
+    const { data: bot } = await supabaseAdmin.from("profiles").select("id").eq("handle", "bottsugweb").maybeSingle();
+    if (!roomId || !bot) throw new Error("No se encontró el chat del bot.");
+    const { error } = await supabaseAdmin.from("chat_messages").insert({
+      room_id: roomId as string,
+      sender_id: bot.id,
+      body: `📝 BORRADOR (${DRAFT_LABEL[data.kind]}): ${data.title}\n\n${data.body}\n\nRevísalo y publícalo desde la sección Bot TsuGWeb cuando esté listo.`,
+    });
+    if (error) throw new Error("No se pudo enviar el borrador.");
+    return { roomId: roomId as string };
+  });

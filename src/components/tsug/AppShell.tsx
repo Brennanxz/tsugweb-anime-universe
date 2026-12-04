@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { BadgeCheck, Home, LogIn, LogOut, MessageCircle, PenSquare, Search, Settings, Shield, Sparkles, User } from "lucide-react";
+import { BadgeCheck, Bot, Home, LogIn, LogOut, MessageCircle, PenSquare, Search, Settings, Shield, Sparkles, User } from "lucide-react";
 import { LegalGate } from "./LegalGate";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -106,6 +106,7 @@ export function AppShell({ children, wide }: { children: ReactNode; wide?: boole
           <Link to="/buscar" className={navCls}><NavInner icon={Search} label="Explorar" /></Link>
           <Link to={user ? "/mensajes" : "/auth"} className={navCls} title={user ? "Mensajes" : "Inicia sesión para usar Mensajes"}><NavInner icon={MessageCircle} label={user ? "Mensajes" : "Mensajes (inicia sesión)"} /></Link>
           <Link to="/ia" className={navCls} aria-label="IA Recomendadora TsuGWeb" title="IA Recomendadora TsuGWeb"><NavInner icon={Sparkles} label="IA Recomendadora" /></Link>
+          <Link to="/bot" className={navCls} aria-label="Bot TsuGWeb" title="Bot TsuGWeb"><NavInner icon={Bot} label="Bot TsuGWeb" /></Link>
           <Link to="/ajustes" className={navCls} aria-label="Ajustes" title="Ajustes"><NavInner icon={Settings} label="Ajustes" /></Link>
           {profile && <Link to="/u/$handle" params={{ handle: profile.handle }} className={navCls}><NavInner icon={User} label="Perfil" /></Link>}
           {user && <Link to="/verificacion" className={navCls}><NavInner icon={BadgeCheck} label="TsuG verify" /></Link>}
@@ -151,6 +152,7 @@ export function AppShell({ children, wide }: { children: ReactNode; wide?: boole
         )}
         <Link to={user ? "/mensajes" : "/auth"} className="p-2 [&.active]:text-primary" aria-label={user ? "Mensajes" : "Mensajes: inicia sesión"}><MessageCircle className="size-6" /></Link>
         <Link to="/ia" className="p-2 [&.active]:text-primary" aria-label="IA Recomendadora TsuGWeb" title="IA Recomendadora TsuGWeb"><Sparkles className="size-5" /></Link>
+        <Link to="/bot" className="p-2 [&.active]:text-primary" aria-label="Bot TsuGWeb" title="Bot TsuGWeb"><Bot className="size-5" /></Link>
         <Link to="/ajustes" className="p-2 [&.active]:text-primary" aria-label="Ajustes" title="Ajustes"><Settings className="size-5" /></Link>
         {isAdmin && <Link to="/admin" className="p-2 [&.active]:text-primary" aria-label="Panel Admin"><Shield className="size-6" /></Link>}
         {profile && <Link to="/u/$handle" params={{ handle: profile.handle }} className="p-1" aria-label="Perfil"><Avatar src={profile.avatar_url} name={profile.display_name} className="size-8" /></Link>}

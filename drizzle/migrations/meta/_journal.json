@@ -29,6 +29,13 @@
       "when": 1796170729651,
       "tag": "0003_community_chats_bot_feedback",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796346969310,
+      "tag": "0004_bot_account_and_drafts",
+      "breakpoints": true
     }
   ]
 }
