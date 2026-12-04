@@ -36,7 +36,7 @@ function AuthPage() {
   const [sent, setSent] = useState<string | null>(null);
   const navigate = useNavigate();
   const [oauth, setOauth] = useState(false);
-  useEffect(() => setOauth(isOAuthAvailable()), []);
+  useEffect(() => { setOauth(isOAuthAvailable()); }, []);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
