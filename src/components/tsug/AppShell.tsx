@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { BadgeCheck, Bookmark, Home, LogIn, LogOut, PenSquare, Search, Shield, User } from "lucide-react";
+import { BadgeCheck, Bookmark, Home, LogIn, LogOut, MessageCircle, PenSquare, Search, Shield, User } from "lucide-react";
 import { LegalGate } from "./LegalGate";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -104,6 +104,7 @@ export function AppShell({ children, wide }: { children: ReactNode; wide?: boole
           <Brand />
           <Link to="/" activeOptions={{ exact: true }} className={navCls}><NavInner icon={Home} label="Inicio" /></Link>
           <Link to="/buscar" className={navCls}><NavInner icon={Search} label="Explorar" /></Link>
+          <Link to={user ? "/mensajes" : "/auth"} className={navCls} title={user ? "Mensajes" : "Inicia sesión para usar Mensajes"}><NavInner icon={MessageCircle} label={user ? "Mensajes" : "Mensajes (inicia sesión)"} /></Link>
           {user && <Link to="/guardados" className={navCls}><NavInner icon={Bookmark} label="Guardados" /></Link>}
           {profile && <Link to="/u/$handle" params={{ handle: profile.handle }} className={navCls}><NavInner icon={User} label="Perfil" /></Link>}
           {user && <Link to="/verificacion" className={navCls}><NavInner icon={BadgeCheck} label="TsuG verify" /></Link>}
@@ -147,6 +148,7 @@ export function AppShell({ children, wide }: { children: ReactNode; wide?: boole
         ) : (
           <Link to="/auth" className="grid size-11 place-items-center rounded-full bg-neon text-primary-foreground" aria-label="Entrar"><LogIn className="size-5" /></Link>
         )}
+        <Link to={user ? "/mensajes" : "/auth"} className="p-2 [&.active]:text-primary" aria-label={user ? "Mensajes" : "Mensajes: inicia sesión"}><MessageCircle className="size-6" /></Link>
         {user && <Link to="/guardados" className="p-2 [&.active]:text-primary" aria-label="Guardados"><Bookmark className="size-6" /></Link>}
         {isAdmin && <Link to="/admin" className="p-2 [&.active]:text-primary" aria-label="Panel Admin"><Shield className="size-6" /></Link>}
         {profile && <Link to="/u/$handle" params={{ handle: profile.handle }} className="p-1" aria-label="Perfil"><Avatar src={profile.avatar_url} name={profile.display_name} className="size-8" /></Link>}
