@@ -40,3 +40,4 @@ use the editor.
 - The Google button only shows on Lovable hosts (`isOAuthAvailable` in `src/lib/assets.ts`). Why: managed `/~oauth` routes 404 elsewhere.
 - Vercel deploys the full TanStack Start app through Nitro's `vercel` preset and Build Output API, never a static `dist` SPA. Why: authenticated posting, moderation and admin actions require same-origin server functions.
 - Settings uses a public `/ajustes` hub linking to the existing protected saved-items and profile-editing routes; keep `/guardados` working. Why: reorganize navigation without changing authentication or existing URLs.
+- Bot TsuGWeb is a login-less profile (`@bottsugweb`); its drafts reach Brennanxz via `sendBotDraft` (service role, Brennan-only) into the `bot_brennan_room()` private chat. Why: the bot can never authenticate, so it cannot touch TsuG verify.
