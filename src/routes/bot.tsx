@@ -51,8 +51,8 @@ function PublishForm() {
       const mediaType = file?.type.startsWith("video/") ? ("video" as const) : ("image" as const);
       return publish({ data: { title, body, kind, ...(mediaUrl ? { mediaUrl, mediaType } : {}) } });
     },
-    onSuccess: () => { setTitle(""); setBody(""); setFile(null); toast.success("Publicado por Bot TsuGWeb"); qc.invalidateQueries({ queryKey: ["bot-updates"] }); },
-    onError: () => toast.error("No se pudo publicar."),
+    onSuccess: () => { setTitle(""); setBody(""); setFile(null); toast.success("Publicado en el feed por Bot TsuGWeb"); qc.invalidateQueries({ queryKey: ["bot-updates"] }); qc.invalidateQueries({ queryKey: ["feed"] }); qc.invalidateQueries({ queryKey: ["posts"] }); },
+    onError: (e) => toast.error(e instanceof Error && e.message ? e.message : "No se pudo publicar."),
   });
   return (
     <form onSubmit={(e) => { e.preventDefault(); m.mutate(); }} className="space-y-2 rounded-2xl border border-accent bg-accent/10 p-4">

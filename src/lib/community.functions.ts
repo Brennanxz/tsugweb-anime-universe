@@ -38,7 +38,20 @@ export const publishBotUpdate = createServerFn({ method: "POST" })
       media_url: data.mediaUrl ?? null,
       media_type: data.mediaUrl ? (data.mediaType ?? "image") : null,
     });
-    if (error) throw new Error("No se pudo publicar el aviso.");
+    if (error) throw new Error("No se pudo guardar el aviso del bot.");
+    const { data: bot } = await supabaseAdmin.from("profiles").select("id").eq("handle", "bottsugweb").maybeSingle();
+    if (!bot) throw new Error("No existe la cuenta Bot TsuGWeb.");
+    const { error: postError } = await supabaseAdmin.from("posts").insert({
+      author_id: bot.id,
+      content: `📢 ${data.title}\n\n${data.body}`,
+      category: "anime",
+      media_url: data.mediaUrl ?? null,
+      media_type: data.mediaUrl ? (data.mediaType ?? "image") : null,
+    });
+    if (postError) {
+      console.error("bot feed post failed", postError);
+      throw new Error("El aviso se guardó, pero no se pudo publicar en el feed.");
+    }
     return { ok: true };
   });
 
