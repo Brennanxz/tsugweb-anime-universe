@@ -20,7 +20,8 @@ export const createPost = createServerFn({ method: "POST" })
     if (!profile) return { ok: false as const, error: "No se encontró tu perfil." };
     if (data.mediaUrl) {
       const okPath = `/storage/v1/object/sign/media/${context.userId}/`;
-      if (!data.mediaUrl.includes(okPath)) {
+      const base = (process.env["SUPABASE_URL"] ?? "").replace(/\/$/, "");
+      if (!base || !data.mediaUrl.startsWith(`${base}${okPath}`)) {
         return { ok: false as const, error: "Archivo no válido." };
       }
     }

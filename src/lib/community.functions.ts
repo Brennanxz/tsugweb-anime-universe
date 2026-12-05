@@ -27,7 +27,8 @@ export const publishBotUpdate = createServerFn({ method: "POST" })
   .inputValidator((d) => botInput.parse(d))
   .handler(async ({ data, context }) => {
     await assertBrennan(context.supabase);
-    if (data.mediaUrl && !data.mediaUrl.includes(`/storage/v1/object/sign/media/${context.userId}/`)) {
+    const base = (process.env["SUPABASE_URL"] ?? "").replace(/\/$/, "");
+    if (data.mediaUrl && (!base || !data.mediaUrl.startsWith(`${base}/storage/v1/object/sign/media/${context.userId}/`))) {
       throw new Error("Archivo no válido.");
     }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
